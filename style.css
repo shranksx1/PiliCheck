@@ -13,12 +13,14 @@ body {
     justify-content: center;
     align-items: center;
     min-height: 100vh;
-    overflow: hidden;
+    min-height: 100dvh;
+    overflow: auto;
 }
 
 .app-container {
-    width: 375px;
-    height: 812px;
+    width: min(100%, 480px);
+    height: min(900px, 100dvh);
+    min-height: 560px;
     background: linear-gradient(135deg, #ebfae1, #d4f5c9, #c8f0e0, #e6f7ff);
     background-size: 400% 400%;
     animation: gradientShift 12s ease infinite;
@@ -157,12 +159,14 @@ body {
     flex-direction: column;
     align-items: center;
     z-index: 2;
+    width: 100%;
 }
 
 /* ===== Image Placeholder ===== */
 .image-placeholder {
     width: 100%;
-    height: 360px;
+    height: min(360px, 43dvh);
+    min-height: 220px;
     background: linear-gradient(145deg, #d9d9d9, #b8b8b8);
     border-radius: 15px;
     position: relative;
@@ -192,7 +196,7 @@ body {
 }
 
 .scan-placeholder {
-    height: 400px;
+    height: min(400px, 49dvh);
 }
 
 /* ===== Scanning Line ===== */
@@ -746,6 +750,158 @@ body {
     position: relative;
     width: 60px;
     height: 60px;
+}
+
+/* ===== Responsive Layout ===== */
+@media (max-width: 480px) {
+    body {
+        align-items: stretch;
+    }
+
+    .app-container {
+        width: 100%;
+        height: 100dvh;
+        min-height: 0;
+        border-radius: 0;
+        box-shadow: none;
+    }
+
+    .header {
+        padding-top: max(18px, env(safe-area-inset-top));
+    }
+
+    .main-content {
+        padding-left: clamp(16px, 8vw, 30px);
+        padding-right: clamp(16px, 8vw, 30px);
+    }
+
+    .image-placeholder {
+        max-height: 43dvh;
+    }
+
+    .scan-placeholder {
+        max-height: 49dvh;
+    }
+
+    .intro-content {
+        padding-left: 20px;
+        padding-right: 20px;
+    }
+
+    .intro-leaf-icon {
+        width: clamp(88px, 30vw, 120px);
+        height: clamp(88px, 30vw, 120px);
+    }
+
+    .intro-title {
+        font-size: clamp(32px, 11vw, 42px);
+        margin-bottom: clamp(28px, 12vh, 60px);
+    }
+
+    .bottom-card {
+        padding-left: clamp(16px, 6vw, 25px);
+        padding-right: clamp(16px, 6vw, 25px);
+        padding-bottom: max(20px, env(safe-area-inset-bottom));
+    }
+
+    .card-description {
+        overflow-wrap: anywhere;
+    }
+}
+
+@media (max-height: 700px) and (max-width: 480px) {
+    .header {
+        padding-bottom: 8px;
+    }
+
+    .image-placeholder {
+        height: min(300px, 38dvh);
+        min-height: 180px;
+        margin-bottom: 14px;
+    }
+
+    .scan-placeholder {
+        height: min(320px, 42dvh);
+    }
+
+    .action-buttons {
+        margin-top: 18px;
+        gap: 8px;
+    }
+
+    .btn {
+        padding: 11px 0;
+    }
+
+    .disease-name {
+        font-size: clamp(22px, 7vw, 28px);
+        margin-bottom: 12px;
+    }
+
+    .stats-container {
+        margin-bottom: 16px;
+    }
+}
+
+@media (orientation: landscape) and (max-height: 600px) {
+    .app-container {
+        height: 100dvh;
+        min-height: 0;
+    }
+
+    .intro-content {
+        justify-content: flex-start;
+        padding-top: 12px;
+        overflow-y: auto;
+    }
+
+    .intro-logo-container {
+        margin-bottom: 8px;
+    }
+
+    .intro-title {
+        margin-bottom: 18px;
+    }
+
+    .intro-buttons {
+        margin-bottom: 18px;
+    }
+
+    .main-content {
+        overflow-y: auto;
+        padding-bottom: 18px;
+    }
+
+    .image-placeholder,
+    .scan-placeholder {
+        height: min(260px, 55dvh);
+        min-height: 160px;
+    }
+}
+
+@media (min-width: 481px) {
+    .app-container {
+        border-radius: 24px;
+    }
+
+    .screen {
+        overflow-y: auto;
+    }
+
+    .image-placeholder {
+        max-width: 420px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+    }
 }
 
 .apple-spinner::before {
