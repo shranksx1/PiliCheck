@@ -205,6 +205,15 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    function loadImage(source) {
+        return new Promise((resolve, reject) => {
+            const image = new Image();
+            image.onload = () => resolve(image);
+            image.onerror = () => reject(new Error('The selected file is not a readable image.'));
+            image.src = source;
+        });
+    }
+
     cameraFeed.addEventListener('loadedmetadata', () => {
         cameraFeed.play().catch(e => console.error("Error playing video:", e));
     });
@@ -246,15 +255,20 @@ document.addEventListener('DOMContentLoaded', () => {
         fileInput.click();
     });
 
-    fileInput.addEventListener('change', (e) => {
+    fileInput.addEventListener('change', async (e) => {
         const file = e.target.files[0];
         if (file) {
             const reader = new FileReader();
             reader.onload = async function(event) {
-                capturedImage.src = event.target.result;
-                capturedImage.style.display = 'block';
-                await capturedImage.decode();
-                await showReview(capturedImage);
+                try {
+                    const image = await loadImage(event.target.result);
+                    capturedImage.src = image.src;
+                    capturedImage.style.display = 'block';
+                    await showReview(image);
+                } catch (error) {
+                    console.error('Unable to read uploaded image:', error);
+                    alert('The selected file is not a readable image. Please try another one.');
+                }
             };
             reader.readAsDataURL(file);
         }
