@@ -1,0 +1,19 @@
+{
+    "name": "PiliCheck",
+    "short_name": "PiliCheck",
+    "description": "Pili leaf image review and disease classification.",
+    "start_url": "./",
+    "scope": "./",
+    "display": "standalone",
+    "orientation": "portrait",
+    "background_color": "#ebfae1",
+    "theme_color": "#ebfae1",
+    "icons": [
+        {
+            "src": "icons/pilicheck.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any maskable"
+        }
+    ]
+}
