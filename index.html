@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disease Review</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Floating Leaf Particles Background -->
+        <div class="particle-field" id="particleField"></div>
+
+        <!-- Screen 0: Intro Screen (Pasted Image 2) -->
+        <div class="screen" id="introScreen">
+            <main class="main-content intro-content">
+                <div class="intro-logo-container">
+                    <div class="intro-leaf-icon">
+                        <div class="corner top-left"></div>
+                        <div class="corner top-right"></div>
+                        <div class="corner bottom-left"></div>
+                        <div class="corner bottom-right"></div>
+                        <svg viewBox="0 0 24 24" fill="#34c759" class="leaf-svg">
+                            <path d="M17 8C8 10 5.9 16.17 3.82 21.34L5.71 22L6.66 19.7C9.5 18.5 12.5 16.5 15 13C18 9 19 5 19 5C19 5 15 6 11 9C8.36 11.09 6.63 13.5 5.5 15.36C6.5 12.5 8.5 9.5 11 8C14 6.2 17 5.5 17 5.5V8Z"/>
+                        </svg>
+                    </div>
+                </div>
+                <h1 class="intro-title">PiliCheck</h1>
+
+                <div class="action-buttons intro-buttons">
+                    <button class="btn btn-primary" id="continueBtn">Continue</button>
+                </div>
+
+                <div class="intro-flag">
+                    <div class="flag-icon">
+                        <img src="https://flagcdn.com/w40/ph.png" alt="PH Flag">
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Screen 1: Capture/Upload Screen (Pasted Image 3) -->
+        <div class="screen hidden" id="captureScreen">
+            <header class="header flex-between">
+                <svg class="back-icon" id="backToIntro" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <div class="flag-icon">
+                    <img src="https://flagcdn.com/w40/ph.png" alt="PH Flag">
+                </div>
+            </header>
+
+            <main class="main-content">
+                <div class="image-placeholder scan-placeholder" id="scanPlaceholder">
+                    <video id="cameraFeed" autoplay playsinline></video>
+                    <canvas id="captureCanvas" style="display: none;"></canvas>
+                    <div class="scan-line"></div>
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn btn-primary" id="captureBtn">CAPTURE</button>
+                    <span class="or-text">or</span>
+                    <button class="btn btn-secondary" id="uploadBtn">UPLOAD</button>
+                    <input type="file" id="fileInput" accept="image/*" style="display: none;">
+                </div>
+            </main>
+        </div>
+
+        <!-- Screen 2: Review Screen (Initially Hidden) -->
+        <div class="screen hidden" id="reviewScreen">
+            <header class="header">
+                <svg class="back-icon" id="backToCapture" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M19 12H5M5 12L12 19M5 12L12 5" stroke="black" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </header>
+
+            <main class="main-content">
+                <div class="image-placeholder">
+                    <img id="capturedImage" src="" alt="Captured Image" style="display: none;">
+                    <div class="corner top-left"></div>
+                    <div class="corner top-right"></div>
+                    <div class="corner bottom-left"></div>
+                    <div class="corner bottom-right"></div>
+                </div>
+
+                <h1 class="disease-name">[Disease Name]</h1>
+
+                <div class="stats-container">
+                    <div class="stat-row">
+                        <span class="stat-label">HEALTHY:</span>
+                        <span class="stat-value" id="healthyValue">10 %</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill healthy" id="healthyBar" data-value="10"></div>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">DISEASED:</span>
+                        <span class="stat-value" id="diseaseValue">90 %</span>
+                    </div>
+                    <div class="stat-bar">
+                        <div class="stat-bar-fill disease" id="diseaseBar" data-value="90"></div>
+                    </div>
+                </div>
+            </main>
+
+            <footer class="bottom-card" id="bottomCard">
+                <div class="card-header">
+                    <span class="open-badge" id="openBadge">OPEN</span>
+                    <span class="review-text">REVIEW:</span>
+                </div>
+                
+                <div class="card-body">
+                    <hr class="divider">
+
+                    <h2 class="card-title">WHAT YOU CAN DO:</h2>
+                    <p class="card-description">
+                        Lorem Ipsum has been the industry's standard dummy text ever since 1966, when designers at Letraset and James Mosley
+                    </p>
+                    <ul class="card-list">
+                        <li>the librarian at St Bride Printing</li>
+                    </ul>
+                </div>
+            </footer>
+        </div>
+
+        <!-- Global Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="apple-spinner">
+                <div class="apple-petal"></div>
+                <div class="apple-petal"></div>
+                <div class="apple-petal"></div>
+                <div class="apple-petal"></div>
+                <div class="apple-petal"></div>
+                <div class="apple-petal"></div>
+                <div class="apple-petal"></div>
+                <div class="apple-petal"></div>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
