@@ -1,4 +1,4 @@
-const CACHE_NAME = 'pilicheck-shell-v1';
+const CACHE_NAME = 'pilicheck-shell-v2';
 const APP_SHELL = [
     './',
     './index.html',
@@ -7,11 +7,27 @@ const APP_SHELL = [
     './manifest.webmanifest',
     './icons/pilicheck.svg'
 ];
+const OFFLINE_MODEL_ASSETS = [
+    'https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@latest/dist/tf.min.js',
+    'https://cdn.jsdelivr.net/npm/@teachablemachine/image@latest/dist/teachablemachine-image.min.js',
+    'https://teachablemachine.withgoogle.com/models/RVF7Q5aIZ/model.json',
+    'https://teachablemachine.withgoogle.com/models/RVF7Q5aIZ/metadata.json',
+    'https://teachablemachine.withgoogle.com/models/RVF7Q5aIZ/model.weights.bin'
+];
 
 self.addEventListener('install', event => {
     event.waitUntil(
         caches.open(CACHE_NAME)
-            .then(cache => cache.addAll(APP_SHELL))
+            .then(async cache => {
+                await cache.addAll(APP_SHELL);
+                await Promise.all(OFFLINE_MODEL_ASSETS.map(async asset => {
+                    try {
+                        await cache.add(asset);
+                    } catch (error) {
+                        console.warn('Unable to cache online model asset:', asset, error);
+                    }
+                }));
+            })
             .then(() => self.skipWaiting())
     );
 });
@@ -34,7 +50,9 @@ self.addEventListener('fetch', event => {
     }
 
     const requestUrl = new URL(event.request.url);
-    if (requestUrl.origin !== self.location.origin) {
+    const isLocalRequest = requestUrl.origin === self.location.origin;
+    const isModelRequest = OFFLINE_MODEL_ASSETS.includes(event.request.url);
+    if (!isLocalRequest && !isModelRequest) {
         return;
     }
 
